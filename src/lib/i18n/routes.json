@@ -1,0 +1,32 @@
+[
+  {
+    "route": "",
+    "title": "Humanitarian Operations",
+    "description": "Mohammad Abid Muslim, Data Entry and Screening Assistant supporting returnee screening and registration in Afghanistan."
+  },
+  {
+    "route": "about",
+    "title": "About",
+    "description": "Humanitarian screening, registration, and protection work at Torkham Border."
+  },
+  {
+    "route": "experience",
+    "title": "Work experience",
+    "description": "Humanitarian operations and data entry across Afghanistan."
+  },
+  {
+    "route": "education",
+    "title": "Education and training",
+    "description": "Academic qualifications and humanitarian training."
+  },
+  {
+    "route": "contact",
+    "title": "Contact",
+    "description": "Contact Mohammad Abid Muslim in Kabul, Afghanistan."
+  },
+  {
+    "route": "cv",
+    "title": "CV",
+    "description": "Mohammad Abid Muslim’s work experience, education, training, and skills."
+  }
+]

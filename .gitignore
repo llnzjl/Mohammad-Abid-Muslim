@@ -1,0 +1,34 @@
+# build output
+dist/
+.dist/
+.astro/
+.next/
+.next-dev/
+out/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# types
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# Local copies of certificates and personal records
+/public/documents/
