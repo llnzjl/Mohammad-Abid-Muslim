@@ -13,6 +13,7 @@ import { Dialog } from "./dialog";
 type DocumentGroups = ReturnType<typeof getDocumentGroups>;
 type DocumentItem = DocumentGroups[number]["documents"][number];
 
+const thumbnails = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/document-thumbnails`;
 const root = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/documents`;
 
 function OriginalLink({ item }: { item: DocumentItem }) {
@@ -85,11 +86,19 @@ export function DocumentGallery({ groups }: { groups: DocumentGroups }) {
                   </span>
                 </button>
               ) : (
-                <div className="certificate-image document-thumbnail" aria-hidden="true">
-                  <span className="document-file-tile">
-                    <HiOutlineDocumentText />
-                    {item.file.endsWith(".pdf") ? "PDF" : "DOCX"}
-                  </span>
+                <div className="certificate-image document-thumbnail public-document-thumbnail">
+                  {item.thumbnail ? (
+                    <Image
+                      src={`${thumbnails}/${item.thumbnail}`}
+                      alt={`Header excerpt from ${item.title}`}
+                      width={900}
+                      height={250}
+                      sizes="(max-width: 720px) 90vw, 33vw"
+                    />
+                  ) : (
+                    <HiOutlineDocumentText aria-hidden="true" />
+                  )}
+                  <span>{item.title}</span>
                 </div>
               )}
               <div className="certificate-body">

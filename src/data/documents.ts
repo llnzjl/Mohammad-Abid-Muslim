@@ -33,8 +33,12 @@ export function getDocumentGroups() {
       const preview = document.file.replace(/\.(pdf|docx)$/, (_, extension) =>
         extension === "pdf" ? ".jpg" : ".html",
       );
+      const thumbnail = document.file.replace(/\.pdf$/, ".jpg");
+      const publicThumbnail = thumbnail !== document.file &&
+        existsSync(path.join(process.cwd(), "public", "document-thumbnails", thumbnail));
       return {
         ...document,
+        thumbnail: publicThumbnail ? thumbnail : undefined,
         available,
         preview: available && existsSync(path.join(directory, preview)) ? preview : undefined,
       };
