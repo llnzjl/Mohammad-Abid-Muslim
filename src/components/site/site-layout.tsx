@@ -1,4 +1,3 @@
-import { getDocumentGroups } from "@/data/documents";
 import { Snowfall } from "@/components/site/snowfall";
 import { SiteExperience } from "@/components/site/site-experience";
 import { PageTransition } from "@/components/site/page-transition";
@@ -44,7 +43,7 @@ export function SiteLayout({
         <LocaleProvider locale={locale} messages={messages}>
           <SiteExperience>
             <Snowfall />
-            <SiteHeader hasDocuments={getDocumentGroups().length > 0} />
+            <SiteHeader />
             <PageTransition>
               <main id="main-content" tabIndex={-1}>
                 {children}

@@ -59,7 +59,7 @@ export function DocumentGallery({ groups }: { groups: DocumentGroups }) {
         {items.map((item) => (
           <li key={item.file} className="certificate-wrap">
             <article className="certificate-card">
-              {item.preview && (
+              {item.preview ? (
                 <button
                   type="button"
                   className="certificate-image document-thumbnail"
@@ -84,6 +84,13 @@ export function DocumentGallery({ groups }: { groups: DocumentGroups }) {
                     <HiArrowsPointingOut aria-hidden="true" />
                   </span>
                 </button>
+              ) : (
+                <div className="certificate-image document-thumbnail" aria-hidden="true">
+                  <span className="document-file-tile">
+                    <HiOutlineDocumentText />
+                    {item.file.endsWith(".pdf") ? "PDF" : "DOCX"}
+                  </span>
+                </div>
               )}
               <div className="certificate-body">
                 <div className="certificate-meta">
@@ -99,7 +106,11 @@ export function DocumentGallery({ groups }: { groups: DocumentGroups }) {
                       Preview
                     </button>
                   )}
-                  <OriginalLink item={item} />
+                  {item.available ? (
+                    <OriginalLink item={item} />
+                  ) : (
+                    <a href="#contact">Contact about this document</a>
+                  )}
                 </div>
               </div>
             </article>

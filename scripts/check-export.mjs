@@ -80,6 +80,11 @@ for (const resource of resources) {
 const home = await readFile(path.join(root, "index.html"), "utf8");
 assert(home.includes("abid-muslim.png"), "Home needs the supplied portrait");
 assert(home.includes("Torkham Border"), "Home needs the work history");
+assert(home.includes('id="documents"'), "Home needs the public Documents section");
+assert(home.includes('href="/' + (prefix ? prefix.slice(1) + "/" : "") + '#documents"'),
+  "The navigation needs a Documents link");
+assert.equal([...home.matchAll(/class="certificate-wrap"/g)].length, 13,
+  "Home needs all 13 document listings");
 assert(home.includes("mailto:abid.muslim2021@gmail.com"), "Home needs the CV email");
 const cv = await readFile(path.join(root, "cv", "index.html"), "utf8");
 assert(cv.includes("Print / save PDF"), "CV needs its print action");

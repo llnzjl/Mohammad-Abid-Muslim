@@ -28,16 +28,16 @@ export function getDocumentGroups() {
   const directory = path.join(process.cwd(), "public", "documents");
   return groups.map(({ title, documents }) => ({
     title,
-    documents: documents
-      .filter(({ file }) => existsSync(path.join(directory, file)))
-      .map((document) => {
-        const preview = document.file.replace(/\.(pdf|docx)$/, (_, extension) =>
-          extension === "pdf" ? ".jpg" : ".html",
-        );
-        return {
-          ...document,
-          preview: existsSync(path.join(directory, preview)) ? preview : undefined,
-        };
-      }),
-  })).filter(({ documents }) => documents.length > 0);
+    documents: documents.map((document) => {
+      const available = existsSync(path.join(directory, document.file));
+      const preview = document.file.replace(/\.(pdf|docx)$/, (_, extension) =>
+        extension === "pdf" ? ".jpg" : ".html",
+      );
+      return {
+        ...document,
+        available,
+        preview: available && existsSync(path.join(directory, preview)) ? preview : undefined,
+      };
+    }),
+  }));
 }

@@ -14,15 +14,8 @@ import {
 } from "react-icons/hi2";
 import { sectionNavigation, siteData } from "@/data/portfolio";
 
-const navigationWithDocuments = [
-  ...sectionNavigation.slice(0, -1),
-  { id: "documents", label: "Documents" },
-  ...sectionNavigation.slice(-1),
-];
-
-export function SiteHeader({ hasDocuments }: { hasDocuments: boolean }) {
+export function SiteHeader() {
   const { t } = useTranslation();
-  const navigation = hasDocuments ? navigationWithDocuments : sectionNavigation;
   const pathname = usePortfolioPathname();
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
@@ -36,7 +29,7 @@ export function SiteHeader({ hasDocuments }: { hasDocuments: boolean }) {
     const update = () => {
       setScrolled(window.scrollY > 24);
       if (isHome) {
-        const current = navigation
+        const current = sectionNavigation
           .filter(
             ({ id }) =>
               (document.getElementById(id)?.getBoundingClientRect().top ??
@@ -49,7 +42,7 @@ export function SiteHeader({ hasDocuments }: { hasDocuments: boolean }) {
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, [isHome, navigation]);
+  }, [isHome]);
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -95,7 +88,7 @@ export function SiteHeader({ hasDocuments }: { hasDocuments: boolean }) {
           <span className="brand-name">{siteData.name}</span>
         </Link>
         <div className="desktop-navigation">
-          {navigation.map((item) => (
+          {sectionNavigation.map((item) => (
             <Link
               key={item.id}
               href={`/#${item.id}`}
@@ -136,7 +129,7 @@ export function SiteHeader({ hasDocuments }: { hasDocuments: boolean }) {
         </div>
         {open && (
           <div id="mobile-navigation" className="mobile-navigation">
-            {navigation.map((item) => (
+            {sectionNavigation.map((item) => (
               <Link
                 key={item.id}
                 href={`/#${item.id}`}

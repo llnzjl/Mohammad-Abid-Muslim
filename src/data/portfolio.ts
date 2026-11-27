@@ -110,5 +110,6 @@ export const sectionNavigation = [
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
+  { id: "documents", label: "Documents" },
   { id: "contact", label: "Contact" },
 ];
