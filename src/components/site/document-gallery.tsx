@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import { useState } from "react";
@@ -107,7 +107,7 @@ export function DocumentGallery({ groups }: { groups: DocumentGroups }) {
         ))}
       </ul>
       {selected?.preview && (
-        <Dialog title={selected.title} onClose={() => setSelected(null)} wide>
+        <Dialog title={selected.title} onClose={() => setSelected(null)} wide className="document-dialog">
           <div className="certificate-full">
             {selected.file.endsWith(".pdf") ? (
               <Image

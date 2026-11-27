@@ -7,11 +7,13 @@ export function Dialog({
   onClose,
   children,
   wide = false,
+  className = "",
 }: {
   title: string;
   onClose: () => void;
   children: ReactNode;
   wide?: boolean;
+  className?: string;
 }) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDialogElement>(null);
@@ -30,7 +32,7 @@ export function Dialog({
   return (
     <dialog
       ref={ref}
-      className={`portfolio-dialog ${wide ? "dialog-wide" : ""}`}
+      className={`portfolio-dialog ${wide ? "dialog-wide" : ""} ${className}`}
       aria-labelledby="dialog-title"
       onCancel={onClose}
       onClick={(event) => {
