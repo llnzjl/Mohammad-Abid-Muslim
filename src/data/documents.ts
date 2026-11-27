@@ -1,6 +1,7 @@
 import "server-only";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import previews from "./document-previews.json";
 
 const groups = [
   { title: "Certificates and education", documents: [
@@ -28,20 +29,10 @@ export function getDocumentGroups() {
   const directory = path.join(process.cwd(), "public", "documents");
   return groups.map(({ title, documents }) => ({
     title,
-    documents: documents.map((document) => {
-      const available = existsSync(path.join(directory, document.file));
-      const preview = document.file.replace(/\.(pdf|docx)$/, (_, extension) =>
-        extension === "pdf" ? ".jpg" : ".html",
-      );
-      const thumbnail = document.file.replace(/\.pdf$/, ".jpg");
-      const publicThumbnail = thumbnail !== document.file &&
-        existsSync(path.join(process.cwd(), "public", "document-thumbnails", thumbnail));
-      return {
-        ...document,
-        thumbnail: publicThumbnail ? thumbnail : undefined,
-        available,
-        preview: available && existsSync(path.join(directory, preview)) ? preview : undefined,
-      };
-    }),
+    documents: documents.map((document) => ({
+      ...document,
+      available: existsSync(path.join(directory, document.file)),
+      thumbnail: previews[document.file as keyof typeof previews],
+    })),
   }));
 }

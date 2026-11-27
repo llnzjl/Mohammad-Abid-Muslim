@@ -60,47 +60,23 @@ export function DocumentGallery({ groups }: { groups: DocumentGroups }) {
         {items.map((item) => (
           <li key={item.file} className="certificate-wrap">
             <article className="certificate-card">
-              {item.preview ? (
-                <button
-                  type="button"
-                  className="certificate-image document-thumbnail"
-                  aria-label={`Preview ${item.title}`}
-                  onClick={() => setSelected(item)}
-                >
-                  {item.file.endsWith(".pdf") ? (
-                    <Image
-                      src={`${root}/${item.preview}`}
-                      alt={`First page of ${item.title}`}
-                      width={900}
-                      height={1150}
-                      sizes="(max-width: 700px) 90vw, (max-width: 1000px) 45vw, 33vw"
-                    />
-                  ) : (
-                    <span className="document-file-tile" aria-hidden="true">
-                      <HiOutlineDocumentText />
-                      DOCX
-                    </span>
-                  )}
-                  <span className="certificate-zoom">
-                    <HiArrowsPointingOut aria-hidden="true" />
-                  </span>
-                </button>
-              ) : (
-                <div className="certificate-image document-thumbnail public-document-thumbnail">
-                  {item.thumbnail ? (
-                    <Image
-                      src={`${thumbnails}/${item.thumbnail}`}
-                      alt={`Header excerpt from ${item.title}`}
-                      width={900}
-                      height={250}
-                      sizes="(max-width: 720px) 90vw, 33vw"
-                    />
-                  ) : (
-                    <HiOutlineDocumentText aria-hidden="true" />
-                  )}
-                  <span>{item.title}</span>
-                </div>
-              )}
+              <button
+                type="button"
+                className="certificate-image document-thumbnail"
+                aria-label={`Preview ${item.title}`}
+                onClick={() => setSelected(item)}
+              >
+                <Image
+                  src={`${thumbnails}/${item.thumbnail.file}`}
+                  alt={`First page of ${item.title}`}
+                  width={item.thumbnail.width}
+                  height={item.thumbnail.height}
+                  sizes="(max-width: 720px) 90vw, (max-width: 1000px) 45vw, 33vw"
+                />
+                <span className="certificate-zoom">
+                  <HiArrowsPointingOut aria-hidden="true" />
+                </span>
+              </button>
               <div className="certificate-body">
                 <div className="certificate-meta">
                   <HiOutlineDocumentText aria-hidden="true" />
@@ -110,11 +86,9 @@ export function DocumentGallery({ groups }: { groups: DocumentGroups }) {
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
                 <div className="certificate-links">
-                  {item.preview && (
-                    <button type="button" onClick={() => setSelected(item)}>
-                      Preview
-                    </button>
-                  )}
+                  <button type="button" onClick={() => setSelected(item)}>
+                    Preview
+                  </button>
                   {item.available ? (
                     <OriginalLink item={item} />
                   ) : (
@@ -126,29 +100,24 @@ export function DocumentGallery({ groups }: { groups: DocumentGroups }) {
           </li>
         ))}
       </ul>
-      {selected?.preview && (
+      {selected && (
         <Dialog title={selected.title} onClose={() => setSelected(null)} wide className="document-dialog">
           <div className="certificate-full">
-            {selected.file.endsWith(".pdf") ? (
-              <Image
-                src={`${root}/${selected.preview}`}
-                alt={`First page of ${selected.title}`}
-                width={900}
-                height={1150}
-                sizes="(max-width: 900px) 90vw, 850px"
-              />
-            ) : (
-              <iframe
-                className="document-text-preview"
-                src={`${root}/${selected.preview}`}
-                title={`${selected.title} text preview`}
-                sandbox=""
-              />
-            )}
+            <Image
+              src={`${thumbnails}/${selected.thumbnail.file}`}
+              alt={`First page of ${selected.title}`}
+              width={selected.thumbnail.width}
+              height={selected.thumbnail.height}
+              sizes="(max-width: 900px) 95vw, 1000px"
+            />
           </div>
           <div className="certificate-viewer-caption document-caption">
             <p>{selected.description}</p>
-            <OriginalLink item={selected} />
+            {selected.available ? (
+              <OriginalLink item={selected} />
+            ) : (
+              <a href="#contact" onClick={() => setSelected(null)}>Contact about this document</a>
+            )}
           </div>
         </Dialog>
       )}

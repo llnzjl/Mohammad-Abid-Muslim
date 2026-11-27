@@ -8,4 +8,4 @@ Profile content lives in `src/data/portfolio.ts`. The portrait is in `public/abi
 
 The GitHub Pages workflow uses its configured base URL and path when building. For another static host, set `NEXT_PUBLIC_SITE_URL` to the canonical site URL and `NEXT_PUBLIC_BASE_PATH` to the URL subdirectory, if applicable, when building and checking the export.
 
-The public Documents section lists the documents and their descriptions. Add the original files and previews to the Git-ignored `public/documents/` directory to enable local previews and downloads. A local build includes any files from that directory in `out/`.
+The Documents section uses full-page images from `public/document-thumbnails/` for all 13 cards and enlarged previews. Their image dimensions are recorded in `src/data/document-previews.json`. Original files in the Git-ignored `public/documents/` directory enable local download links and are included in a local build's `out/` directory.

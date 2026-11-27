@@ -1,0 +1,67 @@
+{
+  "english-language-certificate.pdf": {
+    "file": "english-language-certificate.jpg",
+    "width": 1272,
+    "height": 1800
+  },
+  "high-school-certificate.pdf": {
+    "file": "high-school-certificate.jpg",
+    "width": 1272,
+    "height": 1800
+  },
+  "iom-certificate.pdf": {
+    "file": "iom-certificate.jpg",
+    "width": 1272,
+    "height": 1800
+  },
+  "job-letter-100650.pdf": {
+    "file": "job-letter-100650.jpg",
+    "width": 1266,
+    "height": 1800
+  },
+  "job-letter-105936.pdf": {
+    "file": "job-letter-105936.jpg",
+    "width": 1266,
+    "height": 1800
+  },
+  "licence.pdf": {
+    "file": "licence.jpg",
+    "width": 1272,
+    "height": 1800
+  },
+  "national-id.pdf": {
+    "file": "national-id.jpg",
+    "width": 1272,
+    "height": 1800
+  },
+  "passport.pdf": {
+    "file": "passport.jpg",
+    "width": 1272,
+    "height": 1800
+  },
+  "psea-certificate-095210.pdf": {
+    "file": "psea-certificate-095210.jpg",
+    "width": 1800,
+    "height": 1286
+  },
+  "psea-certificate-100707.pdf": {
+    "file": "psea-certificate-100707.jpg",
+    "width": 1272,
+    "height": 1800
+  },
+  "supervisor-references.docx": {
+    "file": "supervisor-references.jpg",
+    "width": 1272,
+    "height": 1800
+  },
+  "tin-document.pdf": {
+    "file": "tin-document.jpg",
+    "width": 1272,
+    "height": 1800
+  },
+  "university-transcript.pdf": {
+    "file": "university-transcript.jpg",
+    "width": 1272,
+    "height": 1800
+  }
+}

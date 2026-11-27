@@ -85,6 +85,14 @@ assert(home.includes('href="/' + (prefix ? prefix.slice(1) + "/" : "") + '#docum
   "The navigation needs a Documents link");
 assert.equal([...home.matchAll(/class="certificate-wrap"/g)].length, 13,
   "Home needs all 13 document listings");
+const documentPreviews = JSON.parse(await readFile("src/data/document-previews.json", "utf8"));
+assert.equal(Object.keys(documentPreviews).length, 13, "Every document needs a full-page thumbnail");
+for (const preview of Object.values(documentPreviews)) {
+  assert(
+    home.includes(`src="${prefix}/document-thumbnails/${preview.file}"`),
+    `Missing document thumbnail ${preview.file}`,
+  );
+}
 assert(home.includes("mailto:abid.muslim2021@gmail.com"), "Home needs the CV email");
 const cv = await readFile(path.join(root, "cv", "index.html"), "utf8");
 assert(cv.includes("Print / save PDF"), "CV needs its print action");
